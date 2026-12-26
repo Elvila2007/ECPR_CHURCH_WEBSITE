@@ -1,0 +1,10 @@
+const express = require('express');
+const c = require('../controllers/newsletterController');
+const { protect } = require('../middleware/authMiddleware');
+const { authorize } = require('../middleware/roleMiddleware');
+const { mongoIdParam, handleValidation, body } = require('../utils/validators');
+const router = express.Router();
+router.post('/subscribe', [body('email').isEmail().normalizeEmail(), handleValidation], c.subscribe);
+router.get('/', protect, authorize('superadmin','admin','editor'), c.list);
+router.delete('/:id', protect, authorize('superadmin','admin'), mongoIdParam(), handleValidation, c.remove);
+module.exports = router;

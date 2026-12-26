@@ -1,0 +1,12 @@
+const express = require('express');
+const c = require('../controllers/contactController');
+const { protect } = require('../middleware/authMiddleware');
+const { authorize } = require('../middleware/roleMiddleware');
+const { mongoIdParam, handleValidation, body, isEmail } = require('../utils/validators');
+const router = express.Router();
+router.post('/', [body('fullName').trim().isLength({min:2,max:100}), isEmail, body('subject').trim().isLength({min:2,max:200}), body('message').trim().isLength({min:10,max:3000}), handleValidation], c.create);
+router.get('/', protect, authorize('superadmin','admin','editor'), c.list);
+router.get('/:id', protect, authorize('superadmin','admin','editor'), mongoIdParam(), handleValidation, c.get);
+router.put('/:id', protect, authorize('superadmin','admin','editor'), mongoIdParam(), handleValidation, c.update);
+router.delete('/:id', protect, authorize('superadmin','admin'), mongoIdParam(), handleValidation, c.remove);
+module.exports = router;

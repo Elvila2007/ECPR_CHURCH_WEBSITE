@@ -1,0 +1,13 @@
+const express = require('express');
+const c = require('../controllers/partnerController');
+const { protect } = require('../middleware/authMiddleware');
+const { authorize } = require('../middleware/roleMiddleware');
+const upload = require('../middleware/uploadMiddleware');
+const { mongoIdParam, handleValidation } = require('../utils/validators');
+const router = express.Router();
+router.get('/', c.list);
+router.get('/:id', mongoIdParam(), handleValidation, c.get);
+router.post('/', protect, authorize('superadmin','admin','editor'), upload.single('logo'), c.create);
+router.put('/:id', protect, authorize('superadmin','admin','editor'), mongoIdParam(), handleValidation, upload.single('logo'), c.update);
+router.delete('/:id', protect, authorize('superadmin','admin'), mongoIdParam(), handleValidation, c.remove);
+module.exports = router;

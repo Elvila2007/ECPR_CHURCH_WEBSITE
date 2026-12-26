@@ -1,0 +1,14 @@
+{
+  "name": "ECPR Church & Impact",
+  "short_name": "ECPR",
+  "description": "Eglise Chretienne de Pentecote au Rwanda - Worship, Sermons, Giving & Community Impact",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#14213D",
+  "theme_color": "#14213D",
+  "lang": "en",
+  "icons": [
+    { "src": "/logo/ecpr-logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

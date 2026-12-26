@@ -1,0 +1,12 @@
+const express = require('express');
+const c = require('../controllers/doctrineController');
+const { protect } = require('../middleware/authMiddleware');
+const { authorize } = require('../middleware/roleMiddleware');
+const { mongoIdParam, handleValidation, body } = require('../utils/validators');
+const router = express.Router();
+router.get('/', c.listDoctrine);
+router.get('/:id', mongoIdParam(), handleValidation, c.getDoctrine);
+router.post('/', protect, authorize('superadmin','admin','editor'), [body('title').notEmpty(), body('content').notEmpty(), handleValidation], c.createDoctrine);
+router.put('/:id', protect, authorize('superadmin','admin','editor'), mongoIdParam(), handleValidation, c.updateDoctrine);
+router.delete('/:id', protect, authorize('superadmin','admin'), mongoIdParam(), handleValidation, c.deleteDoctrine);
+module.exports = router;

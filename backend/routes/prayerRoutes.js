@@ -1,0 +1,12 @@
+const express = require('express');
+const c = require('../controllers/prayerController');
+const { protect } = require('../middleware/authMiddleware');
+const { authorize } = require('../middleware/roleMiddleware');
+const { mongoIdParam, handleValidation, body } = require('../utils/validators');
+const router = express.Router();
+router.post('/', [body('request').trim().isLength({min:5,max:3000}).withMessage('Prayer request is required (5-3000 chars)'), handleValidation], c.create);
+router.get('/', protect, authorize('superadmin','admin','editor'), c.list);
+router.get('/:id', protect, authorize('superadmin','admin','editor'), mongoIdParam(), handleValidation, c.get);
+router.put('/:id', protect, authorize('superadmin','admin','editor'), mongoIdParam(), handleValidation, c.update);
+router.delete('/:id', protect, authorize('superadmin','admin'), mongoIdParam(), handleValidation, c.remove);
+module.exports = router;

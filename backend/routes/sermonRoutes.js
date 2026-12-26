@@ -1,0 +1,13 @@
+const express = require('express');
+const c = require('../controllers/sermonController');
+const { protect } = require('../middleware/authMiddleware');
+const { authorize } = require('../middleware/roleMiddleware');
+const { mongoIdParam, handleValidation } = require('../utils/validators');
+const router = express.Router();
+router.get('/facets', c.facets);
+router.get('/', c.list);
+router.get('/:id', mongoIdParam(), handleValidation, c.get);
+router.post('/', protect, authorize('superadmin', 'admin', 'editor'), c.create);
+router.put('/:id', protect, authorize('superadmin', 'admin', 'editor'), mongoIdParam(), handleValidation, c.update);
+router.delete('/:id', protect, authorize('superadmin', 'admin'), mongoIdParam(), handleValidation, c.remove);
+module.exports = router;

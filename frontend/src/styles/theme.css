@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #14213D;
+  --burgundy: #6D1F36;
+  --gold: #C6A15B;
+  --ivory: #F8F6F0;
+  --white: #FFFFFF;
+  --light-grey: #F1F3F5;
+  --dark-text: #252B36;
+  --muted-text: #687080;
+  --success: #198754;
+  --danger: #DC3545;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+  color: var(--dark-text);
+  background: #fbfaf7;
+  background-image:
+    radial-gradient(1200px 500px at 10% -10%, rgba(198, 161, 91, 0.10), transparent 60%),
+    radial-gradient(900px 400px at 90% 0%, rgba(20, 33, 61, 0.06), transparent 60%);
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, .font-serif { font-family: 'Playfair Display', ui-serif, Georgia, serif; }
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-gold px-5 py-2.5 font-semibold text-navy shadow-sm transition-all duration-200 hover:bg-[#b8924f] hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-navy px-5 py-2.5 font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#1d2f57] hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-navy focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-navy px-5 py-2.5 font-semibold text-navy transition-all duration-200 hover:bg-navy hover:text-white;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-danger px-4 py-2 font-semibold text-white transition-colors duration-200 hover:bg-[#bb2d3b];
+  }
+  .input {
+    @apply w-full rounded-md border border-gray-300 bg-white px-3 py-2.5 text-darktext placeholder:text-gray-400 focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy;
+  }
+  .label { @apply mb-1 block text-sm font-semibold text-navy; }
+  .card { @apply rounded-xl border border-gray-200/80 bg-white shadow-soft transition-all duration-200; }
+  .card-hover { @apply hover:-translate-y-1 hover:shadow-lg; }
+  .section-pad { @apply py-9 md:py-12; }
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .surface-alt {
+    background: linear-gradient(180deg, #f8f6f1 0%, #f3f1ea 100%);
+  }
+  .page-hero-overlay {
+    background: linear-gradient(100deg, rgba(20,33,61,0.88) 0%, rgba(20,33,61,0.72) 45%, rgba(109,31,54,0.45) 100%);
+  }
+  .gold-divider {
+    background: linear-gradient(90deg, transparent, #C6A15B, transparent);
+  }
+  .glass-card {
+    @apply rounded-xl border border-white/20 bg-white/90 backdrop-blur-md shadow-soft;
+  }
+}
+
+.reveal { opacity: 1; transform: none; }
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.03); }
+}
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes kenBurns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.10); }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+.animate-float { animation: floatSlow 8s ease-in-out infinite; }
+.animate-fade-slide { animation: fadeSlide 0.6s both; }
+.animate-ken-burns { animation: kenBurns 14s ease-out forwards; }
+.progress-shimmer {
+  background: linear-gradient(90deg, #C6A15B 0%, #e4c88f 50%, #C6A15B 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s linear infinite;
+}
+.hero-pattern {
+  background-image: radial-gradient(rgba(198,161,91,0.18) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-float, .animate-fade-slide, .animate-ken-burns, .progress-shimmer { animation: none; }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: #fff; }
+}

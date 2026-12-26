@@ -1,0 +1,11 @@
+const express = require('express');
+const c = require('../controllers/rsvpController');
+const { protect, optionalAuth } = require('../middleware/authMiddleware');
+const { authorize } = require('../middleware/roleMiddleware');
+const { mongoIdParam, handleValidation } = require('../utils/validators');
+const router = express.Router();
+router.get('/counts', c.counts);
+router.post('/:eventId', optionalAuth, c.create);
+router.get('/', protect, authorize('superadmin', 'admin', 'editor'), c.list);
+router.delete('/:id', protect, authorize('superadmin', 'admin'), mongoIdParam(), handleValidation, c.remove);
+module.exports = router;

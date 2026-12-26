@@ -1,0 +1,13 @@
+const express = require('express');
+const c = require('../controllers/donationController');
+const { protect } = require('../middleware/authMiddleware');
+const { authorize } = require('../middleware/roleMiddleware');
+const { mongoIdParam, handleValidation } = require('../utils/validators');
+const router = express.Router();
+router.get('/summary/public', c.publicSummary);
+router.get('/', protect, authorize('superadmin','admin','editor'), c.list);
+router.get('/:id', protect, authorize('superadmin','admin','editor'), mongoIdParam(), handleValidation, c.get);
+router.post('/', protect, authorize('superadmin','admin','editor'), c.create);
+router.put('/:id', protect, authorize('superadmin','admin','editor'), mongoIdParam(), handleValidation, c.update);
+router.delete('/:id', protect, authorize('superadmin','admin'), mongoIdParam(), handleValidation, c.remove);
+module.exports = router;
